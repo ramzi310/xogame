@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Neon XO — 1P/2P with Smart AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="app-header">
+    <h1 class="logo" aria-label="Neon XO Game">
+      <span>X</span><span>O</span> <em>Neon</em>
+    </h1>
+
+    <button id="themeToggle" class="switch" aria-label="Toggle theme" title="Toggle theme" type="button">
+      <span class="knob" aria-hidden="true"></span>
+      <span class="icons" aria-hidden="true">🌙☀️</span>
+    </button>
+  </header>
+
+  <main class="app">
+    <section class="scoreboard" aria-live="polite">
+      <div class="score">
+        <span id="p1Label">Player 1</span>
+        <strong id="p1Score">0</strong>
+      </div>
+      <div class="score">
+        <span id="p2Label">Player 2</span>
+        <strong id="p2Score">0</strong>
+      </div>
+      <div class="score">
+        <span>Ties</span>
+        <strong id="tieScore">0</strong>
+      </div>
+    </section>
+
+    <section class="board" id="board" role="grid" aria-label="Tic Tac Toe Board">
+      <!-- 9 cells -->
+      <button class="cell" data-idx="0" role="gridcell" aria-label="Cell 1" aria-live="polite"></button>
+      <button class="cell" data-idx="1" role="gridcell" aria-label="Cell 2" aria-live="polite"></button>
+      <button class="cell" data-idx="2" role="gridcell" aria-label="Cell 3" aria-live="polite"></button>
+      <button class="cell" data-idx="3" role="gridcell" aria-label="Cell 4" aria-live="polite"></button>
+      <button class="cell" data-idx="4" role="gridcell" aria-label="Cell 5" aria-live="polite"></button>
+      <button class="cell" data-idx="5" role="gridcell" aria-label="Cell 6" aria-live="polite"></button>
+      <button class="cell" data-idx="6" role="gridcell" aria-label="Cell 7" aria-live="polite"></button>
+      <button class="cell" data-idx="7" role="gridcell" aria-label="Cell 8" aria-live="polite"></button>
+      <button class="cell" data-idx="8" role="gridcell" aria-label="Cell 9" aria-live="polite"></button>
+    </section>
+
+    <section class="controls">
+      <button id="newRoundBtn" class="btn" type="button">New Round</button>
+      <button id="resetScoresBtn" class="btn ghost" type="button">Reset Scores</button>
+      <button id="settingsBtn" class="btn outline" type="button">Change Mode</button>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </main>
+
+  <!-- Setup Modal -->
+  <div id="setupModal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="setupTitle">
+    <div class="modal-card" role="document">
+      <h2 id="setupTitle">Choose Mode & Symbol</h2>
+
+      <form id="setupForm">
+        <fieldset>
+          <legend>Game Mode</legend>
+          <label class="option">
+            <input type="radio" name="mode" value="1p" checked />
+            <span>1 Player (vs AI)</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="mode" value="2p" />
+            <span>2 Players</span>
+          </label>
+        </fieldset>
+
+        <fieldset data-only="1p">
+          <legend>Your Symbol</legend>
+          <label class="option">
+            <input type="radio" name="symbol" value="X" checked />
+            <span>X (goes first)</span>
+          </label>
+          <label class="option">
+            <input type="radio" name="symbol" value="O" />
+            <span>O</span>
+          </label>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit" class="btn">Start Game</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <small>Built with ❤️ — Neon XO</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
